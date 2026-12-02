@@ -6,7 +6,7 @@ import json, os, sys, html, shutil, subprocess, datetime
 
 stats = json.load(open(sys.argv[1]))
 extra = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else {}
-UIT = sys.argv[3] if len(sys.argv) > 3 else os.getcwd()
+UIT = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.getcwd())
 os.makedirs(UIT, exist_ok=True)
 e = lambda s: html.escape(str(s))
 cc, gt = stats["claude_code"], stats["git"]
@@ -91,7 +91,7 @@ if extra.get("nummer") or extra.get("podcast"):
 slide(f"""<div style="margin-top:300px"><p class="lab" style="color:{LILA}">Jouw bouwpersoonlijkheid</p><div class="w" style="font-size:{96 if len(pers) <= 16 else 70}px;color:{LILA};margin:30px 0;max-width:940px;overflow-wrap:anywhere">{e(pers)}</div>
 <p class="sub">{e(pers_uitleg)}</p></div>""", boven(LILAR)+onder(LILAR))
 samen = f"""<div style="width:100%;height:100%;border-radius:30px;background:#181818;overflow:hidden;display:flex;flex-direction:column;text-align:left;position:relative">
-<div style="position:relative;height:420px;overflow:hidden">{ringen(560, REGEN, rx=260, ry=140)}
+<div style="position:relative;height:420px;overflow:hidden;isolation:isolate">{ringen(560, REGEN, rx=260, ry=140)}
 <div class="w" style="position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:#fff;text-align:center">{jaar}</div></div>
 <div class="w" style="text-align:center;font-size:40px;color:{ZALM};margin-top:34px">{e(naam)} · Claude Wrapped</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;padding:40px 60px 0">
